@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic-Tac-Toe | SadzGaming</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #090910; color: white; font-family: Arial, sans-serif;
+}
+.game { text-align: center; padding: 25px; }
+h1 { color: #c084fc; }
+a { color: #c084fc; text-decoration: none; }
+.board {
+    display: grid; grid-template-columns: repeat(3, 95px);
+    gap: 9px; justify-content: center; margin: 25px auto;
+}
+.cell {
+    width: 95px; height: 95px; border: 1px solid #7540a4;
+    background: #191525; border-radius: 10px;
+    color: white; font-size: 38px; cursor: pointer;
+}
+.cell:hover { background: #302044; }
+button.restart {
+    padding: 12px 22px; background: #9333ea; color: white;
+    border: 0; border-radius: 7px; cursor: pointer;
+}
+#status { color: #d8b4fe; font-size: 19px; }
+</style>
+</head>
+<body>
+<div class="game">
+    <h1>SadzGaming</h1>
+    <h2>Tic-Tac-Toe</h2>
+    <p id="status">Player X's turn</p>
+    <div class="board" id="board">
+        <button class="cell"></button><button class="cell"></button><button class="cell"></button>
+        <button class="cell"></button><button class="cell"></button><button class="cell"></button>
+        <button class="cell"></button><button class="cell"></button><button class="cell"></button>
+    </div>
+    <button class="restart" id="restart">Restart Game</button>
+    <p><a href="index.html">← Back to Home</a></p>
+</div>
+<script>
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
+const restart = document.getElementById("restart");
+
+let currentPlayer = "X";
+let board = ["", "", "", "", "", "", "", "", ""];
+let gameActive = true;
+
+const winningLines = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+];
+
+cells.forEach(function(cell, index) {
+    cell.addEventListener("click", function() {
+        if (!gameActive || board[index] !== "") return;
+
+        board[index] = currentPlayer;
+        cell.textContent = currentPlayer;
+
+        const winner = winningLines.some(function(line) {
+            return line.every(function(position) {
+                return board[position] === currentPlayer;
+            });
+        });
+
+        if (winner) {
+            statusText.textContent = "Player " + currentPlayer + " wins!";
+            gameActive = false;
+        } else if (!board.includes("")) {
+            statusText.textContent = "It's a draw!";
+            gameActive = false;
+        } else {
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            statusText.textContent = "Player " + currentPlayer + "'s turn";
+        }
+    });
+});
+
+restart.addEventListener("click", function() {
+    board = ["", "", "", "", "", "", "", "", ""];
+    currentPlayer = "X";
+    gameActive = true;
+    cells.forEach(cell => cell.textContent = "");
+    statusText.textContent = "Player X's turn";
+});
+</script>
+</body>
+</html>
